@@ -1,0 +1,83 @@
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Умный поиск по книгам</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css  ">
+</head>
+<body>
+<div class="container">
+<header>
+<h1><i class="fas fa-book-open"></i> Умный поиск по книгам</h1>
+<p class="subtitle">Семантический поиск и ответы на вопросы по текстам</p>
+</header>
+
+<section class="upload-section">
+<h2><i class="fas fa-cloud-upload-alt"></i> Загрузите книги</h2>
+<div class="upload-box" id="dropZone">
+<i class="fas fa-file-alt upload-icon"></i>
+<p>Перетащите файлы сюда или</p>
+<label for="bookFiles" class="upload-btn">
+<i class="fas fa-folder-open"></i> Выберите файлы
+</label>
+<input type="file" id="bookFiles" multiple accept=".txt" hidden>
+<p class="upload-hint">Поддерживаются только .txt файлы (UTF-8)</p>
+</div>
+<div id="bookList" class="book-list"></div>
+</section>
+
+<section class="search-section">
+<h2><i class="fas fa-search"></i> Поиск</h2>
+
+<div class="tabs">
+<button class="tab-btn active" data-tab="search">
+<i class="fas fa-quote-right"></i> Поиск фрагментов
+</button>
+<button class="tab-btn" data-tab="question">
+<i class="fas fa-question-circle"></i> Ответ на вопрос
+</button>
+</div>
+
+<div class="tab-content active" id="searchTab">
+<div class="input-group">
+<input
+type="text"
+id="searchQuery"
+placeholder="Например: Найди, где Наташа танцует на балу..."
+class="search-input"
+>
+<button id="searchBtn" class="search-btn">
+<i class="fas fa-search"></i> Найти
+</button>
+</div>
+</div>
+
+<div class="tab-content" id="questionTab">
+<div class="input-group">
+<input
+type="text"
+id="questionQuery"
+placeholder="Например: Что произошло с Наташей и Пьером в эпилоге?"
+class="search-input"
+>
+<button id="questionBtn" class="search-btn">
+<i class="fas fa-robot"></i> Ответить
+</button>
+</div>
+</div>
+</section>
+
+<section class="results-section" id="resultsSection">
+<h2><i class="fas fa-list"></i> Результаты</h2>
+<div id="results" class="results"></div>
+</section>
+
+<footer>
+<p>Сервис умного поиска по книгам на основе RAG-технологии</p>
+</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
